@@ -1,0 +1,31 @@
+services:
+  - type: worker
+    name: luna-telegram-cloud-bot
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python luna_cloud_bot.py
+    autoDeploy: false
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ALLOWED_CHAT_IDS
+        sync: false
+      - key: MYGEOTAB_USERNAME
+        sync: false
+      - key: MYGEOTAB_PASSWORD
+        sync: false
+      - key: MYGEOTAB_DATABASE
+        sync: false
+      - key: HOS_HEALTH_CHECK_MINUTES
+        value: "130"
+      - key: REST_ALERT_MINUTES
+        value: "60,30,15,5"
+      - key: DRIVING_ALERT_MINUTES
+        value: "120,60,30,5"
+      - key: WORKDAY_ALERT_MINUTES
+        value: "120,60,30,5"
+      - key: CYCLE_ALERT_MINUTES
+        value: "900"
+      - key: GEOTAB_REFRESH_SECONDS
+        value: "300"
